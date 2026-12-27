@@ -3,9 +3,10 @@
 //! SQLite-specific `QueryFragment<Sqlite>` impls do NOT apply to `LibSql`
 //! because it's a different backend type. We must provide matching impls here.
 
+use diesel::query_builder::returning::ReturningClause;
 use diesel::query_builder::{
     AstPass, BoxedLimitOffsetClause, IntoBoxedClause, LimitClause, LimitOffsetClause,
-    NoLimitClause, NoOffsetClause, OffsetClause, QueryFragment, ReturningClause,
+    NoLimitClause, NoOffsetClause, OffsetClause, QueryFragment,
 };
 use diesel::sql_types::*;
 use diesel::sqlite::SqliteType;

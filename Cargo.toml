@@ -10,17 +10,17 @@ keywords = ["diesel", "libsql", "turso", "sqlite", "orm"]
 categories = ["database"]
 
 [dependencies]
-diesel = { version = "2.3", features = ["i-implement-a-third-party-backend-and-opt-into-breaking-changes", "sqlite"] }
+diesel = { version = "2.4", features = ["i-implement-a-third-party-backend-and-opt-into-breaking-changes", "sqlite"] }
 libsql = "0.9"
 tokio = { version = "1", features = ["rt-multi-thread"] }
 r2d2 = { version = "0.8", optional = true }
-diesel-async = { version = "0.8", optional = true }
+diesel-async = { version = "0.10", optional = true }
 futures-util = { version = "0.3", optional = true }
 opentelemetry = { version = "0.31", optional = true }
 
 # We need bundled sqlite3 for diesel's sqlite feature (type metadata only)
 [dependencies.libsqlite3-sys]
-version = ">=0.17.2, <0.38.0"
+version = ">=0.17.2, <0.41.0"
 features = ["bundled"]
 
 [features]
@@ -34,6 +34,6 @@ encryption = ["libsql/encryption"]
 
 [dev-dependencies]
 tempfile = "3"
-diesel_migrations = "2.3"
+diesel_migrations = "2.4"
 r2d2 = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
