@@ -93,8 +93,6 @@ async fn test_async_crud() {
 /// Test 2: Async transaction — begin, insert, rollback, verify
 #[tokio::test]
 async fn test_async_transaction_rollback() {
-    use diesel_async::scoped_futures::ScopedFutureExt;
-
     let mut conn = AsyncLibSqlConnection::establish(":memory:")
         .await
         .expect("Failed to connect");
@@ -108,25 +106,22 @@ async fn test_async_transaction_rollback() {
 
     // Begin transaction, insert, then rollback via returning Err
     let result: Result<(), diesel::result::Error> = conn
-        .transaction::<_, diesel::result::Error, _>(|conn| {
-            async move {
-                diesel::sql_query("INSERT INTO users (name) VALUES ('should_not_exist')")
-                    .execute(conn)
-                    .await
-                    .expect("Failed to insert in transaction");
+        .transaction::<_, diesel::result::Error, _>(async |conn| {
+            diesel::sql_query("INSERT INTO users (name) VALUES ('should_not_exist')")
+                .execute(conn)
+                .await
+                .expect("Failed to insert in transaction");
 
-                // Verify the row exists inside the transaction
-                let count: Vec<(i32, String)> = users::table
-                    .select((users::id, users::name))
-                    .load(conn)
-                    .await
-                    .expect("Failed to select in transaction");
-                assert_eq!(count.len(), 1);
+            // Verify the row exists inside the transaction
+            let count: Vec<(i32, String)> = users::table
+                .select((users::id, users::name))
+                .load(conn)
+                .await
+                .expect("Failed to select in transaction");
+            assert_eq!(count.len(), 1);
 
-                // Return error to trigger rollback
-                Err(diesel::result::Error::RollbackTransaction)
-            }
-            .scope_boxed()
+            // Return error to trigger rollback
+            Err(diesel::result::Error::RollbackTransaction)
         })
         .await;
 

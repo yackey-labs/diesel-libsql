@@ -25,7 +25,7 @@ Diesel's built-in SQLite backend uses the C SQLite API directly. That works for 
 ```toml
 [dependencies]
 diesel-libsql = "0.1"
-diesel = { version = "2.3", features = ["sqlite"] }
+diesel = { version = "2.4", features = ["sqlite"] }
 ```
 
 Pick the features you need:

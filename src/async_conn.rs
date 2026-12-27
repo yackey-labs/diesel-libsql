@@ -443,7 +443,7 @@ impl diesel_async::AsyncConnection for AsyncLibSqlConnection {
     fn transaction_state(
         &mut self,
     ) -> &mut <Self::TransactionManager as diesel_async::TransactionManager<Self>>::TransactionStateData
-    {
+{
         &mut self.transaction_state
     }
 

@@ -79,6 +79,8 @@ impl SqlDialect for LibSql {
     type BatchInsertSupport = LibSqlBatchInsert;
     type ConcatClause = sql_dialect::concat_clause::ConcatWithPipesClause;
     type DefaultValueClauseForInsert = sql_dialect::default_value_clause::AnsiDefaultValueClause;
+    // Diesel's `BatchUpdate` keeps its rows private, so a third-party backend cannot render it.
+    type BatchUpdateSupport = sql_dialect::batch_update_support::DoesNotSupportBatchUpdate;
     type EmptyFromClauseSyntax = sql_dialect::from_clause_syntax::AnsiSqlFromClauseSyntax;
     type SelectStatementSyntax = sql_dialect::select_statement_syntax::AnsiSqlSelectStatement;
     type ExistsSyntax = sql_dialect::exists_syntax::AnsiSqlExistsSyntax;
@@ -92,6 +94,8 @@ impl SqlDialect for LibSql {
         sql_dialect::aggregate_function_expressions::PostgresLikeAggregateFunctionExpressions;
     type BuiltInWindowFunctionRequireOrder =
         sql_dialect::built_in_window_function_require_order::NoOrderRequired;
+    type SqlFunctionParameterNotation =
+        sql_dialect::sql_function_parameter_notation::PositionalNotationOnly;
 }
 
 impl DieselReserveSpecialization for LibSql {}

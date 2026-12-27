@@ -1,4 +1,4 @@
-//! Async connection pooling via [`deadpool`].
+//! Async connection pooling via [`deadpool`](https://docs.rs/deadpool).
 //!
 //! Enable the `deadpool` feature to use [`AsyncLibSqlConnection`](crate::AsyncLibSqlConnection)
 //! with a deadpool managed pool.

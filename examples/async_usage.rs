@@ -67,16 +67,12 @@ mod inner {
             .expect("Failed to delete");
 
         // Transaction example
-        use diesel_async::scoped_futures::ScopedFutureExt;
-        conn.transaction::<_, diesel::result::Error, _>(|conn| {
-            async move {
-                diesel::sql_query("INSERT INTO users (name) VALUES ('charlie')")
-                    .execute(conn)
-                    .await?;
-                println!("\nInside transaction: inserted charlie");
-                Ok(())
-            }
-            .scope_boxed()
+        conn.transaction::<_, diesel::result::Error, _>(async |conn| {
+            diesel::sql_query("INSERT INTO users (name) VALUES ('charlie')")
+                .execute(conn)
+                .await?;
+            println!("\nInside transaction: inserted charlie");
+            Ok(())
         })
         .await
         .expect("Transaction failed");

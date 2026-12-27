@@ -1,5 +1,6 @@
 //! Bind collector for the LibSql backend.
 
+use diesel::query_builder::bind_collector::BindData;
 use diesel::query_builder::{BindCollector, MoveableBindCollector};
 use diesel::serialize::{IsNull, Output};
 use diesel::sql_types::HasSqlType;
@@ -216,6 +217,12 @@ impl From<&OwnedBindValue> for InternalBindValue<'_> {
 #[derive(Debug)]
 pub struct LibSqlBindCollectorData {
     binds: Vec<(OwnedBindValue, SqliteType)>,
+}
+
+impl BindData for LibSqlBindCollectorData {
+    fn len(&self) -> usize {
+        self.binds.len()
+    }
 }
 
 impl MoveableBindCollector<LibSql> for LibSqlBindCollector<'_> {

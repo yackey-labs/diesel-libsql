@@ -1,4 +1,4 @@
-//! Async connection pooling via [`bb8`].
+//! Async connection pooling via [`bb8`](https://docs.rs/bb8).
 //!
 //! Enable the `bb8` feature to use [`AsyncLibSqlConnection`](crate::AsyncLibSqlConnection)
 //! with a bb8 managed pool.
